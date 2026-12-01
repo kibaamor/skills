@@ -150,8 +150,7 @@ Use a scoped readiness verdict:
 
 Report assurance as three independent evidence dimensions:
 
-- `structure`: `not_checked`, `static_checked`, or
-  `official_validator_checked`;
+- `structure`: `not_checked` or `static_checked`;
 - `triggers`: `not_checked`, `query_set_checked`, or `routing_observed`;
 - `behavior`: `not_checked`, `outputs_observed`, or
   `paired_comparison_observed`.
@@ -184,16 +183,12 @@ explicitly authorizes fixing them.
 
 ## Validate evidence and changes
 
-1. When the preflight establishes a safely inspectable package, run the
-   environment's official skill validator. If the preflight blocks it or the
-   validator is unavailable, report the YAML/specification gap and keep
-   structure assurance below `official_validator_checked`.
-2. When invocation is in scope, follow the selected trigger-diagnosis branch.
+1. When invocation is in scope, follow the selected trigger-diagnosis branch.
    Query-file validation alone supports only `query_set_checked`.
-3. When behavior is in scope, follow only the observation or paired-proof branch
+2. When behavior is in scope, follow only the observation or paired-proof branch
    selected above; do not broaden an observation into new execution or a
    comparison.
-4. For each remediation iteration, finish the edits to the original target.
+3. For each remediation iteration, finish the edits to the original target.
    Starting the boundary preflight freezes that revision: establish its
    identity once, then keep it unchanged through validation and evaluation. A
    further in-place edit starts a new remediation iteration; use only evidence
@@ -202,7 +197,7 @@ explicitly authorizes fixing them.
    help switch, a safe success fixture, and an expected failure; verify
    structured stdout, diagnostic stderr, and exit behavior. Test imported
    helpers through their caller or a focused unit fixture.
-5. Recheck every edited pointer and file. Validation is complete when each
+4. Recheck every edited pointer and file. Validation is complete when each
    applicable check either passes or is reported as an assurance gap with the
    reason it could not complete.
 

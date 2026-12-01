@@ -17,9 +17,8 @@ cd skills
 git switch -c describe-your-change
 ```
 
-The repository has no root dependency installation step. Validation uses
-Python 3.10 or newer and `uvx`; install only the tools needed for the checks
-relevant to your change.
+The repository has no root dependency installation step. Its bundled validation
+tools require Python 3.10 or newer.
 
 ## Repository structure
 
@@ -64,16 +63,15 @@ install targets.
 There is no single repository-wide test command. Run the checks that apply to
 the files you changed and report any check you could not run.
 
-For every changed skill, run the Agent Skills structural validator and the
-repository's deterministic static review:
+For every changed skill, run the repository's deterministic static review:
 
 ```bash
-uvx --from skills-ref agentskills validate skills/SKILL-NAME
 python3 -B skills/skill-reviewer/scripts/review_skill.py static skills/SKILL-NAME --pretty
 ```
 
 Keep the static result as JSON so its inventory, text-inspection, and finding
-completeness facts remain visible.
+completeness facts remain visible. These checks do not establish full YAML or
+specification compliance.
 
 If the skill has `evals/evals.json`, validate its structure:
 

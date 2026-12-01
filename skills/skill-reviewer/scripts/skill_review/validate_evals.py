@@ -182,7 +182,7 @@ def validate_evals(
                 target_skill_md,
                 "Cannot verify skill_name against target frontmatter: "
                 + " ".join(target_parse_errors),
-                "Repair target frontmatter and run the official skill validator.",
+                "Repair target frontmatter and rerun validate-evals.",
             )
         else:
             target_skill_name = target_frontmatter.get("name", "").strip()
